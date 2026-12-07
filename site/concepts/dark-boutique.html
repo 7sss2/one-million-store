@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Черновик 2 — Тёмный бутик · One Million</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Onest:wght@300;400;500&display=swap">
+  <style>
+    :root { --bg: #0d0c0b; --panel: #161412; --ink: #efe9df; --muted: #9a9187; --gold: #c9a96e; --line: rgba(239,233,223,.12); --ease: cubic-bezier(.2,.8,.2,1); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 300 16px/1.6 "Onest", sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1360px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .grain { position: fixed; inset: -50%; z-index: 8; pointer-events: none; opacity: .07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grain 1s steps(6) infinite; }
+    @keyframes grain { 0% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); } 40% { transform: translate(2%,-4%); } 60% { transform: translate(-4%,-2%); } 80% { transform: translate(3%,4%); } }
+
+    header { position: absolute; inset: 0 0 auto; z-index: 3; border-bottom: 1px solid var(--line); }
+    .bar { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+    .logo { font: 500 20px/1 "Playfair Display", serif; letter-spacing: .28em; text-transform: uppercase; }
+    .bar nav { display: flex; gap: 36px; font-size: 13px; letter-spacing: .06em; color: var(--muted); }
+    .bar nav a { transition: color 300ms var(--ease); }
+    .bar nav a:hover { color: var(--gold); }
+
+    .hero { position: relative; height: 100svh; min-height: 720px; overflow: hidden; }
+    .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .hero__in { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; align-items: center; height: 100%; padding-top: 84px; }
+    .hero__product { position: relative; justify-self: center; width: min(80%, 470px); }
+    .hero__product img { width: 100%; filter: drop-shadow(0 60px 60px rgba(0,0,0,.7)) brightness(.96); }
+    h1 { margin: 0; font: 400 clamp(48px, 6.4vw, 104px)/1 "Playfair Display", serif; letter-spacing: -.015em; }
+    h1 em { color: var(--gold); }
+    .lead { max-width: 430px; margin: 30px 0 44px; color: var(--muted); font-size: 17px; }
+    .cta { position: relative; display: inline-flex; align-items: center; gap: 14px; padding: 18px 34px; border: 1px solid var(--gold); color: var(--gold); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; overflow: hidden; transition: color 400ms var(--ease); }
+    .cta::before { content: ""; position: absolute; inset: 0; background: var(--gold); transform: translateY(101%); transition: transform 400ms var(--ease); z-index: -1; }
+    .cta:hover { color: var(--bg); }
+    .cta:hover::before { transform: translateY(0); }
+    .price { margin-top: 22px; text-align: center; font-size: 14px; color: var(--muted); letter-spacing: .04em; }
+    .price b { color: var(--ink); font-weight: 400; }
+    .enter { animation: up 1500ms cubic-bezier(.22,1,.36,1) both; }
+    .d1 { animation-delay: 100ms; } .d2 { animation-delay: 300ms; } .d3 { animation-delay: 500ms; } .d4 { animation: glow 2200ms cubic-bezier(.22,1,.36,1) 200ms both; }
+    @keyframes up { from { opacity: 0; transform: translateY(30px); } }
+    @keyframes glow { from { opacity: 0; filter: brightness(.2); transform: scale(.97); } }
+
+    .coll { padding: 140px 0; border-top: 1px solid var(--line); }
+    .coll__head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 64px; }
+    h2 { margin: 0; font: 400 clamp(38px, 4.4vw, 68px)/1 "Playfair Display", serif; }
+    .coll__head a { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--line); border: 1px solid var(--line); }
+    .card { --x: 50%; --y: 40%; position: relative; display: block; padding: 28px 24px 30px; background: var(--bg); overflow: hidden; }
+    .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(420px circle at var(--x) var(--y), rgba(201,169,110,.16), transparent 60%); opacity: 0; transition: opacity 400ms var(--ease); }
+    .card:hover::before { opacity: 1; }
+    .card__img { position: relative; aspect-ratio: 3 / 4; display: grid; place-items: center; padding: 8%; }
+    .card__img img { width: 100%; height: 100%; object-fit: contain; filter: brightness(.9); transition: transform 1000ms var(--ease), filter 600ms var(--ease); }
+    .card:hover .card__img img { transform: scale(1.05); filter: brightness(1.08); }
+    .card__name { position: relative; margin-top: 18px; font: 400 20px/1.25 "Playfair Display", serif; }
+    .card__price { position: relative; margin-top: 6px; font-size: 14px; color: var(--muted); }
+    .card__price s { margin-left: 8px; opacity: .6; }
+    .badge { position: fixed; right: 16px; bottom: 16px; z-index: 9; padding: 10px 16px; background: var(--gold); color: var(--bg); font-size: 12px; letter-spacing: .02em; }
+    @media (max-width: 900px) { .hero__in { grid-template-columns: 1fr; } .hero__product { width: 56%; } .grid { grid-template-columns: 1fr 1fr; } .bar nav { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .grain, .enter, .d4 { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header><div class="wrap bar">
+    <a class="logo" href="#">One Million</a>
+    <nav><a href="#">Коллекция</a><a href="#">Пиджаки</a><a href="#">Верхняя одежда</a><a href="#">Обувь</a><a href="#">Шоурум</a><a href="#">Корзина</a></nav>
+  </div></header>
+
+  <section class="hero">
+    <canvas id="light" aria-hidden="true"></canvas>
+    <div class="wrap hero__in">
+      <div>
+        <h1 class="enter d1">Пиджаки<br>и пальто<br><em>One Million</em></h1>
+        <p class="lead enter d2">Шерсть, кашемир и костюмная ткань. Коллекция 2026–2027 — в шоуруме на Кабанбай батыра в Астане.</p>
+        <a class="cta enter d3" href="#coll">Смотреть коллекцию</a>
+      </div>
+      <div class="hero__product d4">
+        <img src="../img/p/p206-0.webp" alt="Светло-серый пиджак">
+        <p class="price">Пиджак, светло-серый · <b>150 000 ₸</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="coll" id="coll">
+    <div class="wrap">
+      <div class="coll__head"><h2>Новая коллекция</h2><a href="#">Весь каталог →</a></div>
+      <div class="grid" data-products></div>
+    </div>
+  </section>
+  <span class="badge">Черновик 2 · Тёмный бутик</span>
+
+  <script src="../data/products.js"></script>
+  <script src="gl.js"></script>
+  <script>
+    /* Warm light falling through fabric: soft fbm beams drifting diagonally, a pool of light that follows the cursor. */
+    mountShader(document.getElementById("light"), [
+      "float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }",
+      "float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);",
+      "  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }",
+      "float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 5; i++) { v += a * noise(p); p *= 2.02; a *= .5; } return v; }",
+      "void main(){",
+      "  vec2 uv = gl_FragCoord.xy / u_res;",
+      "  vec2 p = (gl_FragCoord.xy - .5 * u_res) / u_res.y;",
+      "  float t = u_time * .05;",
+      "  vec2 q = vec2(fbm(p * 1.6 + t), fbm(p * 1.6 - t + 4.));",
+      "  float beams = fbm(vec2(p.x * 1.2 - p.y * .9, p.y * .25) * 2.5 + q * 1.4 + vec2(t * 2., 0.));",
+      "  beams = smoothstep(.45, .85, beams);",
+      "  float pool = smoothstep(.9, .0, length(uv - u_mouse) * 1.6) * .55;",
+      "  float vign = smoothstep(1.25, .25, length(uv - vec2(.68, .55)));",
+      "  vec3 base = vec3(.051, .047, .043);",
+      "  vec3 warm = vec3(.42, .32, .19);",
+      "  vec3 col = base + warm * (beams * .55 + pool * .5) * vign;",
+      "  gl_FragColor = vec4(col, 1.);}",
+    ].join("\n"));
+    conceptCards(document.querySelector("[data-products]"), ["p201", "p138", "p192", "p235"], function (p) {
+      var old = p.oldPrice ? "<s>" + fmt(p.oldPrice) + "</s>" : "";
+      return '<a class="card" href="../product.html?id=' + p.id + '"><div class="card__img"><img src="../' + p.images[0] + '" alt=""></div>' +
+        '<p class="card__name">' + p.name + '</p><p class="card__price">' + fmt(p.price) + old + "</p></a>";
+    });
+    document.querySelectorAll(".card").forEach(function (c) {
+      c.addEventListener("pointermove", function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty("--x", (e.clientX - r.left) + "px");
+        c.style.setProperty("--y", (e.clientY - r.top) + "px");
+      });
+    });
+  </script>
+</body>
+</html>

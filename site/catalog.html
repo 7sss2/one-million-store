@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Каталог мужской одежды — One Million, Астана</title>
+  <meta name="description" content="Каталог One Million: трикотаж, пиджаки, брюки, верхняя одежда и обувь. Цены, размеры и скидки до 55%.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Onest:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/fx.css">
+</head>
+<body>
+  <main id="main" class="page">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Навигация"><a class="link" href="index.html">Главная</a><span aria-hidden="true">/</span><span data-crumb>Каталог</span></nav>
+      <div class="page__head">
+        <h1 data-title>Каталог</h1>
+        <p class="page__count" data-count></p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Фильтры">
+        <div class="chips" data-groups></div>
+        <div class="filters__row">
+          <div class="filters__sizes">
+            <span class="filters__label" id="size-label">Размер</span>
+            <div class="chips chips--s" data-sizes role="group" aria-labelledby="size-label"></div>
+          </div>
+          <div class="filters__right">
+            <label class="toggle"><input type="checkbox" data-sale> <span>Только скидки</span></label>
+            <label class="select"><span class="visually-hidden">Сортировка</span>
+              <select data-sort>
+                <option value="">По каталогу</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="discount">По размеру скидки</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" data-grid></div>
+      <div class="empty" data-empty hidden>
+        <h2>Ничего не нашлось</h2>
+        <p>С такими фильтрами товаров нет. Сбросьте размер или выберите другой раздел.</p>
+        <a class="btn" href="catalog.html">Сбросить фильтры</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="data/products.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/drawer.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

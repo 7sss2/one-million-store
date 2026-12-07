@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Корзина и оформление заказа — One Million</title>
+  <meta name="description" content="Корзина One Million: проверьте размеры и отправьте заказ менеджеру в WhatsApp.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Onest:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/fx.css">
+</head>
+<body>
+  <main id="main" class="page">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Навигация"><a class="link" href="index.html">Главная</a><span aria-hidden="true">/</span><span>Корзина</span></nav>
+      <div class="page__head"><h1>Корзина</h1><p class="page__count" data-count></p></div>
+
+      <div class="empty" data-empty hidden>
+        <h2>В корзине пока пусто</h2>
+        <p>Выберите модель и размер в каталоге — заказ потом уйдёт менеджеру одним сообщением.</p>
+        <a class="btn" href="catalog.html">Перейти в каталог</a>
+      </div>
+
+      <div class="checkout" data-checkout hidden>
+        <div class="lines" data-lines></div>
+
+        <form class="order" data-form novalidate>
+          <h2 class="order__title" data-order-title>Оформление</h2>
+          <fieldset class="mode">
+            <legend class="visually-hidden">Что сделать с вещами</legend>
+            <label class="mode__opt"><input type="radio" name="mode" value="order" checked><span>Заказать</span></label>
+            <label class="mode__opt"><input type="radio" name="mode" value="fitting"><span>Отложить к примерке</span></label>
+          </fieldset>
+          <p class="mode__hint" data-fitting-only hidden>Отложим вещи в шоуруме на Кабанбай батыра к вашему приходу. Платить заранее не нужно.</p>
+          <div class="field">
+            <label for="f-name">Имя</label>
+            <input id="f-name" name="name" autocomplete="name" required maxlength="60">
+            <p class="field__error" id="f-name-err" hidden>Укажите имя</p>
+          </div>
+          <div class="field">
+            <label for="f-phone">Телефон</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 7__ ___ __ __" maxlength="20">
+            <p class="field__error" id="f-phone-err" hidden>Номер в формате +7 7XX XXX XX XX</p>
+          </div>
+          <div class="field-row" data-fitting-only hidden>
+            <div class="field">
+              <label for="f-day">День</label>
+              <select id="f-day" name="day"></select>
+            </div>
+            <div class="field">
+              <label for="f-time">Время</label>
+              <select id="f-time" name="time"></select>
+            </div>
+          </div>
+          <fieldset class="field" data-order-only>
+            <legend>Получение</legend>
+            <div class="radios" data-delivery></div>
+          </fieldset>
+          <div class="field" data-city-field hidden>
+            <label for="f-city">Город</label>
+            <input id="f-city" name="city" autocomplete="address-level2" maxlength="60">
+            <p class="field__error" id="f-city-err" hidden>Укажите город</p>
+          </div>
+          <div class="field" data-address-field hidden>
+            <label for="f-address">Адрес доставки</label>
+            <input id="f-address" name="address" autocomplete="street-address" maxlength="160">
+            <p class="field__error" id="f-address-err" hidden>Укажите улицу и дом</p>
+          </div>
+          <div class="field">
+            <label for="f-comment">Комментарий <span class="field__opt">необязательно</span></label>
+            <textarea id="f-comment" name="comment" rows="3" maxlength="400"></textarea>
+          </div>
+
+          <dl class="sum">
+            <div><dt>Товаров</dt><dd data-sum-count></dd></div>
+            <div data-saving-row><dt>Экономия по скидке</dt><dd data-sum-saving></dd></div>
+            <div class="sum__total"><dt>Итого</dt><dd data-sum-total></dd></div>
+          </dl>
+          <button class="btn btn--wa btn--block" type="submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.2 1.8.8-.4 1.6c-3.6.4-7.7-3.7-7.3-7.3l1.6-.4.8 1.8L9 9.5Z"/></svg><span data-submit-label>Отправить заказ в WhatsApp</span></button>
+          <p class="order__note" data-order-note>Откроется WhatsApp с готовым сообщением. Менеджер подтвердит наличие размеров, оплату и сроки доставки.</p>
+        </form>
+      </div>
+
+      <div class="done" data-done hidden>
+        <h2 data-done-title>Заказ готов к отправке</h2>
+        <p data-done-note>Мы открыли WhatsApp с сообщением для менеджера — нажмите «Отправить» в чате. Если окно не открылось, воспользуйтесь кнопкой ниже.</p>
+        <div class="done__actions">
+          <a class="btn btn--wa" data-done-link href="#" target="_blank" rel="noopener">Открыть WhatsApp</a>
+          <button class="btn btn--ghost" type="button" data-clear>Очистить корзину</button>
+        </div>
+        <pre class="done__text" data-done-text></pre>
+      </div>
+    </div>
+  </main>
+
+  <script src="data/products.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
